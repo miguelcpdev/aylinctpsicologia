@@ -267,7 +267,7 @@ def about():
 {cta("¿Hablamos?", "¿List@ para dar el primer paso? Solo mándame un mensaje.")}"""
 
 
-def price_cards():
+def services():
     cards = ""
     for p in c.PRICES:
         tags = "".join(f"<li>{icon('check')}{x}</li>" for x in p["tags"])
@@ -280,14 +280,10 @@ def price_cards():
   <details><summary>Saber más</summary><p>{p["more"]}</p></details>
   {button(wa(p["book"]), "Reservar", "primary" if featured else "ghost", "chat")}
 </article>"""
-    return cards
-
-
-def services():
     needs = "".join(f"<li>{icon('check')}{x}</li>" for x in c.NEEDS)
     online = f'<h2>¿Por qué terapia online?</h2>{SQUIGGLE}{paragraphs(c.ONLINE)}<h3>Solo necesitas</h3><ul class="checks">{needs}</ul>'
     return f"""{page_hero("Servicios", "Te ofrezco un espacio donde trabajar juntos para mejorar tu bienestar emocional. Cada servicio se adapta a tus necesidades individuales, con apoyo profesional y un toque humano.")}
-<section class="wrap prices">{price_cards()}</section>
+<section class="wrap prices">{cards}</section>
 {split(img("online", "Mujer haciendo una videollamada desde el sofá de casa"), online)}
 {cta("¿Empezamos?", "Reserva tu primera cita informativa y descubre cómo la terapia puede ayudarte.")}"""
 
@@ -328,80 +324,6 @@ def contact():
 </section>"""
 
 
-def landing():
-    wishes = "".join(f'<article class="card reveal"><h3>...{t}</h3><p>{x}</p></article>' for t, x in c.LANDING_WISHES)
-    areas = "".join(f'<article class="card photo reveal">{img(pic, "", "(max-width: 960px) 90vw, 360px")}'
-                    f'<div><h3>{t}</h3><p>{x}</p></div></article>' for pic, t, x in c.LANDING_HELP)
-    stats = "".join(f'<li class="reveal"><b>{n}</b><span>{x}</span></li>' for n, x in c.LANDING_STATS)
-    benefits = "".join(f'<article class="card reveal"><h3>{t}</h3><p>{x}</p></article>' for t, x in c.LANDING_BENEFITS)
-    features = "".join(f'<article class="card feature reveal"><div class="ico">{icon(i)}</div><div><h3>{t}</h3><p>{x}</p></div></article>'
-                       for i, t, x in c.LANDING_FEATURES)
-    quotes = "".join(f'<figure class="card quote reveal"><blockquote>{paragraphs(x)}</blockquote>'
-                     f'<figcaption><b>{who}</b> Paciente</figcaption></figure>' for who, x in c.TESTIMONIALS)
-    faq = "".join(f'<details class="reveal"><summary>{q}</summary>{paragraphs(a)}</details>' for q, a in c.FAQ)
-    story = (f'<h2>Me gustaría acompañarte en este proceso</h2>{SQUIGGLE}'
-             '<p class="lead">Abrirse a alguien sin conocerle puede ser complicado, por eso te invito a descubrir quién soy:</p>'
-             f'{paragraphs(c.LANDING_STORY[:2])}<details><summary>Seguir leyendo</summary>{paragraphs(c.LANDING_STORY[2:])}</details>')
-    return f"""<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow rise">Terapia online</p>
-      <h1 class="rise long">Libérate de la ansiedad y recupera tu <em>equilibrio emocional</em></h1>
-      {SQUIGGLE}
-      <p class="lead rise">Este es el lugar adecuado.</p>
-      <div class="actions rise">{button(wa(c.HELLO), "Empecemos", "primary", "chat")}{button("#tarifas", "Ver tarifas", "ghost")}</div>
-    </div>
-    <div class="portrait">
-      <div class="arch">{img("to-aylin", "Aylin, psicóloga general sanitaria", "(max-width: 800px) 90vw, 440px", eager=True)}</div>
-    </div>
-  </div>
-</section>
-
-<section class="wrap section">
-  {heading("¿Te gustaría poder...")}
-  <div class="cards duo">{wishes}</div>
-</section>
-
-{split(img("aylin-consulta", "Aylin en su mesa de trabajo"), story, cls="story")}
-
-<section class="band">
-  <div class="wrap section">
-    {heading("Te puedo ayudar con...")}
-    <div class="cards">{areas}</div>
-  </div>
-</section>
-
-<section class="wrap section anchor" id="tarifas">
-  {heading("Reserva tu primera cita a un precio reducido", "Tras la primera cita podrás elegir con qué oferta continuar.")}
-  <div class="prices inline">{price_cards()}</div>
-</section>
-
-<section class="wrap"><ul class="stats">{stats}</ul></section>
-
-<section class="wrap section">
-  {heading("¿Qué beneficios obtendrás con esta terapia?")}
-  <div class="cards">{benefits}</div>
-</section>
-
-<section class="band">
-  <div class="wrap section">
-    <div class="cards duo wide-cards">{features}</div>
-  </div>
-</section>
-
-<section class="wrap section">
-  {heading("La voz tras la terapia...")}
-  <div class="quotes">{quotes}</div>
-</section>
-
-<section class="wrap section narrow faq">
-  {heading("Preguntas frecuentes")}
-  {faq}
-</section>
-
-{cta("Reserva tu cita")}"""
-
-
 def legal(label, body):
     return f"""<section class="page-hero slim"><div class="wrap narrow"><h1 class="rise">{label}</h1></div></section>
 <article class="wrap narrow prose">{body}</article>"""
@@ -423,8 +345,7 @@ def build():
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(SRC / "assets", OUT / "assets")
     pages = {"": home(), "sobre-mi": about(), "servicios": services(),
-             "especialidades_terapia_psicologica": specialties(), "contacto": contact(),
-             "terapia-online": landing()}
+             "especialidades_terapia_psicologica": specialties(), "contacto": contact()}
     for slug, label in c.LEGAL:
         body = c.COOKIES if slug == "politica-de-cookies-ue" else (SRC / "legal" / f"{slug}.html").read_text()
         pages[slug] = legal(label, body)

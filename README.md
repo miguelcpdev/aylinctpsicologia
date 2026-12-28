@@ -8,7 +8,6 @@ python3 build.py --serve   # genera public/ y la sirve en http://localhost:8010
 
 - Textos, precios y datos de contacto: `src/content.py`
 - Textos legales: `src/legal/`
-- Landing `/terapia-online/` (sin enlace en el menú): textos al final de `src/content.py`
 - Estilos, scripts, imágenes y fuentes: `src/assets/`
 - Publicar en Cloudflare: subir la carpeta `public/` (configuración en `wrangler.jsonc`)
 
