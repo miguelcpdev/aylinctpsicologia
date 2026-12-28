@@ -52,10 +52,14 @@ HOW = [
                          "Tu bienestar es nuestra prioridad."),
 ]
 
-REELS = [
-    ("reel-ansiedad", "Cuando la mente no deja de hacer ruido", "https://www.instagram.com/reel/DBwJPxzNmpH/"),
-    ("reel-perfeccionismo", "Perfeccionismo y miedo al fracaso", "https://www.instagram.com/reel/DCWwIR1MUSp/"),
-    ("reel-procrastinacion", "Por qué procrastinamos", "https://www.instagram.com/reel/DBbjIHMtfDG/"),
+# Latest posts shown on the home page: image in src/assets/img, description, link
+POSTS = [
+    ("ig-1", "Sobreestimulación sensorial en personas con TDAH", "https://www.instagram.com/p/DCjHP_3sfco/"),
+    ("ig-2", "Reel: perfeccionismo y miedo al fracaso", "https://www.instagram.com/reel/DCWwIR1MUSp/"),
+    ("ig-3", "Reel: cuando la mente no deja de hacer ruido", "https://www.instagram.com/reel/DBwJPxzNmpH/"),
+    ("ig-4", "Mitos del sueño, edición bingo", "https://www.instagram.com/p/DBgjNSItMo8/"),
+    ("ig-5", "Reel: por qué procrastinamos", "https://www.instagram.com/reel/DBbjIHMtfDG/"),
+    ("ig-6", "Organización efectiva para personas con TDAH", "https://www.instagram.com/p/DBPIaOMuGgO/"),
 ]
 
 SPECIALTIES = [

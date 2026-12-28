@@ -192,10 +192,10 @@ def home():
     expect = "".join(f'<article class="card reveal"><div class="ico">{icon(i)}</div><h3>{t}</h3>{paragraphs(x)}</article>'
                      for i, t, x in c.EXPECT)
     chips = "".join(f"<li>{x}</li>" for x in c.SPECIALTIES)
-    reels = "".join(
-        f'<a class="reel reveal" href="{link}" target="_blank" rel="noopener">'
-        f'<img src="/assets/img/{pic}-640.webp" alt="" width="540" height="675" loading="lazy">'
-        f'<span>{icon("insta")}{title}</span></a>' for pic, title, link in c.REELS)
+    posts = "".join(
+        f'<a class="post reveal" href="{link}" target="_blank" rel="noopener">'
+        f'<img src="/assets/img/{pic}.webp" alt="{esc(alt)}" width="640" height="800" loading="lazy">'
+        f'{icon("insta")}</a>' for pic, alt, link in c.POSTS)
     return f"""<section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
@@ -232,7 +232,7 @@ def home():
 
 <section class="wrap section">
   {heading("Un rato conmigo en Instagram")}
-  <div class="reels">{reels}</div>
+  <div class="posts">{posts}</div>
   <div class="actions center reveal">{button(c.INSTAGRAM, "Seguir en Instagram", "ghost", "insta")}</div>
 </section>
 
