@@ -194,7 +194,7 @@ def home():
     chips = "".join(f"<li>{x}</li>" for x in c.SPECIALTIES)
     posts = "".join(
         f'<a class="post reveal" href="{link}" target="_blank" rel="noopener">'
-        f'<img src="/assets/img/{pic}.webp" alt="{esc(alt)}" width="640" height="800" loading="lazy">'
+        f'<img src="/assets/img/{pic}.webp?v={version(f'img/{pic}.webp')}" alt="{esc(alt)}" width="640" height="800" loading="lazy">'
         f'{icon("insta")}</a>' for pic, alt, link in c.POSTS)
     return f"""<section class="hero">
   <div class="wrap hero-grid">
@@ -315,7 +315,7 @@ def contact():
             ("chat", "WhatsApp", c.PHONE_DISPLAY, wa(c.HELLO)),
             ("mail", "Email", c.EMAIL, f"mailto:{c.EMAIL}"),
             ("phone", "Teléfono", c.PHONE_DISPLAY, f"tel:+34{c.PHONE}"),
-            ("insta", "Instagram", "@aylinctpsicologia", c.INSTAGRAM),
+            ("insta", "Instagram", "@aylin.cato.psico", c.INSTAGRAM),
         ])
     return f"""{page_hero("Contacto", "Si tienes alguna duda, consulta o simplemente quieres compartir alguna cosa, no dudes en ponerte en contacto conmigo. Trataré de responderte en la mayor brevedad posible.")}
 <section class="wrap section split contact-grid">

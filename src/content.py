@@ -3,7 +3,7 @@
 PHONE = "644719601"
 PHONE_DISPLAY = "644 71 96 01"
 EMAIL = "info@aylinctpsicologia.com"
-INSTAGRAM = "https://www.instagram.com/aylinctpsicologia/"
+INSTAGRAM = "https://www.instagram.com/aylin.cato.psico/"
 
 # Pre-filled WhatsApp messages
 HELLO = "Hola! Me gustaría saber más sobre tus servicios de terapia 😊"
@@ -54,12 +54,12 @@ HOW = [
 
 # Latest posts shown on the home page: image in src/assets/img, description, link
 POSTS = [
-    ("ig-1", "Sobreestimulación sensorial en personas con TDAH", "https://www.instagram.com/p/DCjHP_3sfco/"),
-    ("ig-2", "Reel: perfeccionismo y miedo al fracaso", "https://www.instagram.com/reel/DCWwIR1MUSp/"),
-    ("ig-3", "Reel: cuando la mente no deja de hacer ruido", "https://www.instagram.com/reel/DBwJPxzNmpH/"),
-    ("ig-4", "Mitos del sueño, edición bingo", "https://www.instagram.com/p/DBgjNSItMo8/"),
-    ("ig-5", "Reel: por qué procrastinamos", "https://www.instagram.com/reel/DBbjIHMtfDG/"),
-    ("ig-6", "Organización efectiva para personas con TDAH", "https://www.instagram.com/p/DBPIaOMuGgO/"),
+    ("ig-1", "Reel: estamos cansadxs de los mensajes bonitos sobre salud mental", "https://www.instagram.com/reel/DPnxJQCDL16/"),
+    ("ig-2", "Reel: tu ansiedad es expectativa disfrazada", "https://www.instagram.com/reel/DNx-knC2Ixd/"),
+    ("ig-3", "Reel: con TDAH no es que no quieras, es que no puedes", "https://www.instagram.com/reel/DMKShxut40d/"),
+    ("ig-4", "Altas capacidades: no estás exagerando, solo estás sintiendo más", "https://www.instagram.com/p/DLsUaPZNiC9/"),
+    ("ig-5", "Te guardo sitio, el podcast de Aylin Cato en Spotify", "https://www.instagram.com/p/DKT4I6UNBis/"),
+    ("ig-6", "A veces, cuidarte se parece más a desobedecer que a cumplir", "https://www.instagram.com/p/DJ7QDJmNpq5/"),
 ]
 
 SPECIALTIES = [
